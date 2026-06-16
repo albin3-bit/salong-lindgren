@@ -1,6 +1,20 @@
 import { useState } from 'react'
 
-const categories = [
+type Treatment = {
+  name: string
+  price: string
+  duration?: string
+  description?: string
+  hideDuration?: boolean
+}
+
+type Category = {
+  id: string
+  title: string
+  treatments: Treatment[]
+}
+
+const categories: Category[] = [
   {
     id: 'klippning',
     title: 'Klippning',
@@ -103,6 +117,26 @@ const categories = [
         name: 'Glossing · Nyansering · Pigmentering + Klippning',
         duration: '75 min',
         price: 'Från 1 230 kr',
+      },
+    ],
+  },
+  {
+    id: 'brollop',
+    title: 'Bröllop & fest',
+    treatments: [
+      {
+        name: 'Bruduppsättning',
+        price: 'Från 3 000 kr',
+        description:
+          'Hår och styling inför vigseln. Konsultation ingår. Brudmakeup kan du också boka hos oss.',
+        hideDuration: true,
+      },
+      {
+        name: 'Baluppsättning',
+        price: '1 500 kr',
+        description:
+          'Hår och styling för balen, inklusive en konsultation i förväg.',
+        hideDuration: true,
       },
     ],
   },
@@ -219,14 +253,18 @@ export function Treatments() {
                     {category.treatments.map((treatment, i) => (
                       <div
                         key={treatment.name}
-                        className={`group grid grid-cols-[1fr_auto] gap-x-8 gap-y-1 py-6 lg:grid-cols-[1fr_auto_auto] lg:gap-x-12 ${
+                        className={`group grid grid-cols-[1fr_auto] gap-x-6 gap-y-1 py-6 lg:items-start lg:gap-x-10 ${
+                          treatment.hideDuration
+                            ? 'lg:grid-cols-[minmax(0,1fr)_10rem]'
+                            : 'lg:grid-cols-[minmax(0,1fr)_10rem_10rem]'
+                        } ${
                           i < category.treatments.length - 1
                             ? 'border-b border-cream/[0.06]'
                             : ''
                         }`}
                       >
                         {/* Name + description */}
-                        <div className="min-w-0">
+                        <div className="min-w-0 lg:col-start-1">
                           <p className="font-serif text-lg text-cream lg:text-xl">
                             {treatment.name}
                           </p>
@@ -238,23 +276,31 @@ export function Treatments() {
                         </div>
 
                         {/* Duration — hidden on mobile, shown on desktop */}
-                        <div className="hidden items-start justify-end pt-[3px] lg:flex">
-                          <span className="text-[12px] tracking-[0.12em] uppercase text-cream/25">
-                            {treatment.duration}
-                          </span>
-                        </div>
+                        {!treatment.hideDuration && (
+                          <div className="hidden lg:col-start-2 lg:block lg:self-start lg:pt-0.5 lg:text-right">
+                            <span className="font-serif text-lg leading-none text-cream/40 uppercase tracking-[0.06em] whitespace-nowrap lg:text-xl">
+                              {treatment.duration}
+                            </span>
+                          </div>
+                        )}
 
                         {/* Price */}
-                        <div className="flex items-start justify-end pt-[3px]">
-                          <span className="font-serif text-lg text-accent lg:text-xl">
+                        <div
+                          className={`flex justify-end lg:self-start lg:pt-0.5 ${
+                            treatment.hideDuration ? 'lg:col-start-2' : 'lg:col-start-3'
+                          }`}
+                        >
+                          <span className="font-serif text-lg leading-none tabular-nums text-accent whitespace-nowrap lg:text-xl">
                             {treatment.price}
                           </span>
                         </div>
 
                         {/* Duration on mobile */}
-                        <p className="col-span-2 text-[11px] tracking-[0.12em] uppercase text-cream/25 lg:hidden">
-                          {treatment.duration}
-                        </p>
+                        {!treatment.hideDuration && (
+                          <p className="col-span-2 text-[11px] tracking-[0.12em] uppercase text-cream/25 lg:hidden">
+                            {treatment.duration}
+                          </p>
+                        )}
                       </div>
                     ))}
                   </div>

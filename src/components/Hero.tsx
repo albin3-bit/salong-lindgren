@@ -3,31 +3,25 @@ export function Hero() {
     <section className="relative min-h-svh flex flex-col">
       <div className="absolute inset-0">
         <img
-          src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1920&q=80"
-          alt=""
-          className="h-full w-full object-cover"
+          src="/images/hero.png"
+          alt="Hår i rörelse och naturlig skönhet"
+          className="h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-dark/50" />
-        <div className="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/20 to-dark/30" />
+        <div className="absolute inset-0 bg-dark/15" />
+        <div className="absolute inset-0 bg-gradient-to-t from-dark/60 via-transparent to-transparent" />
       </div>
 
       <div className="relative z-10 flex flex-1 flex-col justify-end px-6 pb-16 pt-32 lg:px-12 lg:pb-24">
         <div className="mx-auto w-full max-w-[1400px]">
-          <p
-            className="mb-6 text-[13px] tracking-[0.2em] uppercase text-cream/60 lg:mb-10"
-          >
+          <p className="mb-6 text-[13px] tracking-[0.2em] uppercase text-cream/60 lg:mb-10">
             Frisörsalong · Karlstad
           </p>
 
-          <h1
-            className="font-serif text-[clamp(2.75rem,7vw,6.5rem)] leading-[1.05] tracking-[-0.02em] text-cream max-w-[18ch]"
-          >
+          <h1 className="font-serif text-[clamp(2.75rem,7vw,6.5rem)] leading-[1.05] tracking-[-0.02em] text-cream max-w-[18ch]">
             Mer än en klippning.
           </h1>
 
-          <p
-            className="mt-8 max-w-md text-lg font-light leading-relaxed text-cream/75 lg:mt-12 lg:text-xl lg:max-w-lg"
-          >
+          <p className="mt-8 max-w-md text-lg font-light leading-relaxed text-cream/75 lg:mt-12 lg:text-xl lg:max-w-lg">
             En personlig salong där hantverk, stil och omtanke möts.
           </p>
 
@@ -47,7 +41,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-
     </section>
   )
 }
